@@ -1,0 +1,16 @@
+[package]
+name = "youtube-music-desktop"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "YouTubeMusic"
+path = "src/main.rs"
+
+[dependencies]
+winit = { version = "=0.30.12", default-features = false, features = ["rwh_06"] }
+wry = "=0.58.2"
+
+[profile.release]
+lto = "thin"
+strip = true
