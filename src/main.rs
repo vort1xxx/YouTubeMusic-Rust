@@ -1,6 +1,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod engine;
+mod icon;
 
 use engine::Engine;
 use winit::{
@@ -26,7 +27,13 @@ impl ApplicationHandler for App {
             .with_title("YouTube Music — Desktop")
             .with_inner_size(LogicalSize::new(1200.0, 800.0))
             .with_min_inner_size(LogicalSize::new(600.0, 400.0))
-            .with_visible(false);
+            .with_visible(false)
+            .with_window_icon(winit::window::Icon::from_rgba(icon::rgba(32), 32, 32).ok());
+        #[cfg(windows)]
+        let attrs = {
+            use winit::platform::windows::WindowAttributesExtWindows;
+            attrs.with_taskbar_icon(winit::window::Icon::from_rgba(icon::rgba(256), 256, 256).ok())
+        };
         let window = match event_loop.create_window(attrs) {
             Ok(window) => window,
             Err(err) => {
